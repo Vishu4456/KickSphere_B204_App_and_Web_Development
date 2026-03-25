@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  kicksphere:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kicksphere-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MONGODB_URI=mongodb+srv://vishu20241_db_user:6ETuiGY6HgzT8Wcf@cluster0.wgjdajv.mongodb.net/kicksphere?retryWrites=true&w=majority&appName=Cluster0
+      - PAYPAL_CLIENT_ID=Afg4Ksi6Kvl81Pz9fU-bxLyers27Mbp5tD-Z_PgN68U24PdA02_WfmdKwmL5ODwle3TYUC9gjZFzi925
+      - PAYPAL_CLIENT_SECRET=ELMyMZJTC5rz_-ZZ-DUxS_dTAqo-ZzkuNN_E5xR6gmnuVyjVXvfJdFBoFLh9hQVF8TIcG46L6PLXUBth
+      - PAYPAL_MODE=sandbox
+    restart: unless-stopped

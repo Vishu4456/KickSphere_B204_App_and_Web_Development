@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Payment failed. Please try again or contact support.">
+  <title>Payment Failed | KickSphere</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">KickSphere</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="add-product.html">Add Product</a>
+        <a href="orders.html">Orders</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <a href="cart.html" class="nav-cart">Cart <span class="cart-count" style="display:none">0</span></a>
+        <div id="authArea"></div>
+        <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="payment-result">
+    <div class="payment-result-card glass-card">
+      <div class="payment-result-icon failed">X</div>
+      <h1>Payment Failed</h1>
+      <p>Unfortunately, we were unable to process your payment. Don't worry — your cart items are still saved.</p>
+      
+      <div id="errorDetails" style="margin:20px 0;">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="glass-card" style="text-align:left;margin:24px 0;background:var(--danger-bg);border-color:var(--danger);">
+        <h4 style="margin-bottom:8px;color:var(--danger);">What went wrong?</h4>
+        <ul style="color:var(--text-secondary);font-size:0.9rem;line-height:2;padding-left:20px;list-style:disc;">
+          <li>Your payment was declined by PayPal</li>
+          <li>There was a network issue during processing</li>
+          <li>The payment session may have expired</li>
+          <li>Insufficient funds in your PayPal account</li>
+        </ul>
+      </div>
+
+      <div class="glass-card" style="text-align:left;margin:24px 0;">
+        <h4 style="margin-bottom:8px;">What you can do:</h4>
+        <ul style="color:var(--text-secondary);font-size:0.9rem;line-height:2;padding-left:20px;list-style:disc;">
+          <li>Check your PayPal account balance and try again</li>
+          <li>Ensure your PayPal account is verified</li>
+          <li>Try using a different payment method in PayPal</li>
+          <li>Contact our support team for assistance</li>
+        </ul>
+      </div>
+
+      <div class="btn-group">
+        <a href="checkout.html" class="btn btn-primary">Try Again</a>
+        <a href="products.html" class="btn btn-secondary">Continue Shopping</a>
+      </div>
+
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-top:24px;">
+        Need help? Contact us at <a href="mailto:support@kicksphere.com" style="color:var(--accent-light);">support@kicksphere.com</a>
+      </p>
+    </div>
+  </div>
+
+  <footer class="footer" style="margin-top:80px;">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 KickSphere. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const errorMsg = sessionStorage.getItem('paymentError');
+      const errorContainer = document.getElementById('errorDetails');
+      
+      if (errorMsg) {
+        errorContainer.innerHTML = `
+          <div class="glass-card" style="border-color:var(--danger);background:var(--danger-bg);">
+            <p style="color:var(--danger);font-weight:600;margin-bottom:4px;">Error Details:</p>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">${errorMsg}</p>
+          </div>`;
+        sessionStorage.removeItem('paymentError');
+      }
+    });
+  </script>
+</body>
+</html>

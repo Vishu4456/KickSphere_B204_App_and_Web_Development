@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to your KickSphere account to access your orders and personalized experience.">
+  <title>Login | KickSphere</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">KickSphere</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="add-product.html">Add Product</a>
+        <a href="orders.html">Orders</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <a href="cart.html" class="nav-cart">Cart <span class="cart-count" style="display:none">0</span></a>
+        <div id="authArea"></div>
+        <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="payment-result" style="min-height:100vh;">
+    <div class="glass-card" style="max-width:440px;width:100%;">
+      <div style="text-align:center;margin-bottom:32px;">
+        <h1 style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;margin-bottom:8px;">Welcome Back</h1>
+        <p style="color:var(--text-secondary);">Sign in to your KickSphere account</p>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+        </div>
+
+        <div id="loginError" style="color:var(--danger);font-size:0.9rem;margin-bottom:16px;display:none;"></div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="loginBtn" style="width:100%;justify-content:center;">
+          Sign In
+        </button>
+      </form>
+
+      <p style="text-align:center;color:var(--text-muted);margin-top:24px;font-size:0.9rem;">
+        Don't have an account? <a href="register.html" style="color:var(--accent-light);font-weight:600;">Create Account</a>
+      </p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 KickSphere. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (Auth.isLoggedIn()) {
+      window.location.href = 'index.html';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const errorEl = document.getElementById('loginError');
+      errorEl.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        const data = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: document.getElementById('loginEmail').value.trim(),
+            password: document.getElementById('loginPassword').value
+          })
+        });
+
+        Auth.login(data.token, data.user);
+        showToast('Login successful!', 'success');
+        setTimeout(() => { window.location.href = 'index.html'; }, 500);
+      } catch (error) {
+        errorEl.textContent = error.message;
+        errorEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KickSphere - Your premium destination for world-class footwear. Shop the latest sneakers, running shoes, boots and more from top brands.">
+  <title>KickSphere | Premium Footwear Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        KickSphere
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Products</a>
+        <a href="add-product.html">Add Product</a>
+        <a href="orders.html">Orders</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <a href="cart.html" class="nav-cart">
+          Cart
+          <span class="cart-count" style="display:none">0</span>
+        </a>
+        <div id="authArea"></div>
+        <div class="nav-hamburger" id="navHamburger">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text fade-in-up">
+          <h1>Step Into <span>Style</span> With Every Stride</h1>
+          <p>Discover world-class footwear from the biggest brands. From performance running shoes to iconic streetwear sneakers — find your perfect pair at KickSphere.</p>
+          <div>
+            <a href="products.html" class="btn btn-primary btn-lg">Shop Now →</a>
+            <a href="#about" class="btn btn-secondary btn-lg" style="margin-left:12px;">Learn More</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-value">500+</div>
+              <div class="hero-stat-label">Products</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">50+</div>
+              <div class="hero-stat-label">Brands</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">10K+</div>
+              <div class="hero-stat-label">Happy Customers</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image fade-in-up">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Featured Shoe">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Hot Right Now</div>
+        <h2 class="section-title">Featured <span>Products</span></h2>
+        <p class="section-subtitle">Hand-picked selections from our latest collection, curated just for you.</p>
+      </div>
+      <div class="products-grid" id="featuredProducts">
+        <div class="spinner"></div>
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <a href="products.html" class="btn btn-secondary btn-lg">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">About Us</div>
+        <h2 class="section-title">Why <span>KickSphere</span>?</h2>
+        <p class="section-subtitle">We're more than a shoe store — we're a destination for footwear enthusiasts who demand quality, style, and innovation.</p>
+      </div>
+      <div style="max-width:800px;margin:0 auto;">
+        <div class="glass-card" style="text-align:center;">
+          <p style="color:var(--text-secondary);font-size:1.1rem;line-height:2;margin-bottom:24px;">
+            Founded with a passion for premium footwear, KickSphere connects sneakerheads, athletes, and fashion-forward individuals with the world's most coveted shoes. We partner directly with top brands like Nike, Adidas, Puma, and New Balance to bring you authentic products at competitive prices.
+          </p>
+          <p style="color:var(--text-secondary);font-size:1.1rem;line-height:2;">
+            Our commitment to customer satisfaction drives everything we do — from our carefully curated selection to our secure PayPal checkout and lightning-fast delivery. With KickSphere, every step you take is a step in style.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Features</div>
+        <h2 class="section-title">The KickSphere <span>Advantage</span></h2>
+        <p class="section-subtitle">Why thousands of customers choose us for their footwear needs.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in-up">
+          <div class="feature-icon">Secure</div>
+          <h3 class="feature-title">Secure Payments</h3>
+          <p class="feature-desc">Shop with confidence using PayPal's trusted payment processing for every transaction.</p>
+        </div>
+        <div class="feature-card fade-in-up">
+          <div class="feature-icon">Fast</div>
+          <h3 class="feature-title">Fast Delivery</h3>
+          <p class="feature-desc">Free express shipping on all orders. Get your kicks delivered to your doorstep in record time.</p>
+        </div>
+        <div class="feature-card fade-in-up">
+          <div class="feature-icon">Auth</div>
+          <h3 class="feature-title">100% Authentic</h3>
+          <p class="feature-desc">Every product is sourced directly from authorized distributors. Guaranteed genuine.</p>
+        </div>
+        <div class="feature-card fade-in-up">
+          <div class="feature-icon">Easy</div>
+          <h3 class="feature-title">Easy Returns</h3>
+          <p class="feature-desc">Not the perfect fit? Return within 30 days for a full refund — no questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">KickSphere</div>
+          <p class="footer-desc">Your premium destination for the world's finest footwear. Discover the latest styles from top brands with secure payments and fast delivery.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">Shop</h4>
+          <div class="footer-links">
+            <a href="products.html">All Products</a>
+            <a href="products.html?category=Running">Running</a>
+            <a href="products.html?category=Sneakers">Sneakers</a>
+            <a href="products.html?category=Casual">Casual</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Company</h4>
+          <div class="footer-links">
+            <a href="#about">About Us</a>
+            <a href="#features">Features</a>
+            <a href="orders.html">Order History</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">Support</h4>
+          <div class="footer-links">
+            <a href="#">Contact Us</a>
+            <a href="#">FAQ</a>
+            <a href="#">Shipping Info</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 KickSphere. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Load featured products
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const products = await apiFetch('/api/products');
+        const featured = products.slice(0, 4);
+        const grid = document.getElementById('featuredProducts');
+        
+        if (featured.length === 0) {
+          grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">--</div><h3>No products yet</h3><p>Check back soon for amazing footwear!</p></div>';
+          return;
+        }
+
+        grid.innerHTML = featured.map(product => `
+          <div class="product-card fade-in-up" onclick="window.location.href='product-detail.html?id=${product._id}'">
+            <div class="product-card-image">
+              <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+              <span class="product-card-badge">${product.category}</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-brand">${product.brand}</div>
+              <h3 class="product-card-name">${product.name}</h3>
+              <div class="product-card-footer">
+                <span class="product-card-price">${formatPrice(product.price)}</span>
+                <div class="product-card-sizes">
+                  ${product.sizes.slice(0, 3).map(s => `<span>${s}</span>`).join('')}
+                  ${product.sizes.length > 3 ? `<span>+${product.sizes.length - 3}</span>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (error) {
+        document.getElementById('featuredProducts').innerHTML = 
+          '<div class="empty-state"><div class="empty-state-icon">!</div><h3>Could not load products</h3><p>Please try again later.</p></div>';
+      }
+    });
+  </script>
+</body>
+</html>
